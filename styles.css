@@ -1,0 +1,423 @@
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Lora:ital,wght@0,400..700;1,400..700&family=Oswald:wght@200..700&family=UnifrakturMaguntia&display=swap');
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+input, button, textarea, select {
+  font: inherit;
+}
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+#root, #__next {
+  isolation: isolate;
+}
+/*  0. ROOT & BODY  */
+:root {
+    --color-navbar: rgba(23, 23, 23, 0.95);
+    --color-comic-bg: #0F0F0F;
+    color: white;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+body {
+    background: var(--color-comic-bg);
+}
+.heading {
+    font-family: 'Dela Gothic One';
+}
+button {
+    border: none;
+    background: #c4240c;
+    color: white;
+    padding: 0.5em 1em;
+    border-radius: 1em;
+    font-weight: bold;
+}
+button:hover,
+#navbar li:hover {
+    opacity: 0.8;
+}
+#navbar li:hover {
+    transform: scale(1.1);
+}
+/*  1. NAVBAR   */
+#navbar {
+    position: fixed;
+    background: var(--color-navbar);
+    min-height: 7vh;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, 0);
+    border-radius: 0 0 50% 50%;
+    box-shadow: 0 1px 2px rgb(79, 79, 79);
+    z-index: 9999;  
+}
+#navbar ul {
+    display: flex;
+    justify-content: space-around;
+    gap: clamp(1em, calc(0.5em + 5vw), 5em);
+    list-style: none;
+    padding: 1em 4em;
+}
+#navbar li a {
+    color: white;
+    text-decoration: none;
+    font-size: clamp(0.7rem, calc(0.2rem + 5vw), 1rem)
+}
+
+/* MAIN */
+html, body {
+  height: 100%;
+  scroll-snap-type: y mandatory;
+}
+main > * {
+  scroll-snap-align: start;
+  height: 100vh;
+}
+.comic {
+    height: 100vh;
+    background: white;
+}
+
+/*  2. WELCOME SECTION   */
+
+#welcome-section {
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
+    animation: panel-appear 0.25s linear;
+}
+.welcome-img-wrapper {
+    z-index: 5;
+    max-width: 70%;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    clip-path: polygon(
+      0% 0%,
+      85% 0%,
+      65% 60%,
+      85% 100%,
+      0% 100%
+    );
+}
+
+.welcome-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          
+  object-position: 40% 50%;   
+  transform: scale(1.5);
+  transform-origin: 30% 30%; 
+}
+.welcome-img-wrapper img::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(194, 194, 194, 0) 0%,rgb(76, 76, 76) 70%,rgb(0, 0, 0) 100%);
+    border-radius: 50%;
+    position: absolute;
+    top: 0; left: 0;
+}
+#welcome-section .welcome-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: left;
+    max-width: 60ch;
+    position: relative;
+    gap: 1em;
+    left: clamp(-10%, calc(-3% - 5vw), -5%);
+}
+
+.welcome-text h1 {
+    font-size: clamp(3rem, calc(2rem + 5vw), 4.5rem);
+}
+.welcome-text p {
+    color: rgba(255, 255, 255, 0.9);
+     font-size: clamp(0.8rem, calc(0.3rem + 1vw), 1rem);
+}
+
+/*  3. COMIC SECTIONS    */
+#about,
+#projects,
+#contact {
+    height: 100vh;
+}
+.frames {
+    width: 100%;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    /* 9 x 8 */
+    grid-template-areas:
+    'sideheader sideheader  .   .   .   .   .   .   .'
+    'sideheader sideheader panel2 panel3 panel3 panel3 panel3 panel4 panel4'
+    'sideheader sideheader panel2 panel3 panel3 panel3 panel3 panel4 panel4'
+    'sideheader sideheader panel2 panel5 panel5 panel6 panel6 panel6 panel6'
+    'sideheader sideheader panel2 panel5 panel5 panel6 panel6 panel6 panel6'
+    'sideheader sideheader panel2 panel7 panel7 panel7 panel8 panel9 panel10'
+    'sideheader sideheader panel2 panel7 panel7 panel7 panel8 panel9 panel10';
+    gap: 1em;
+    top: 0;
+    left: 0;
+}
+
+.frames > * {
+    border: 4px solid black;
+}
+.panel {
+    opacity:0;
+    animation: panel-appear ease-in-out forwards;
+    animation-timeline: view();
+    animation-range: entry 10%;
+    display: flex;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    overflow: hidden;
+}
+.panel a {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    overflow: hidden;
+}
+
+.panel-2,
+.panel-7,
+.panel-8,
+.panel-9,
+.panel-10 {
+    margin-bottom: 1em;
+}
+/* PER PANEL */
+.panel-1 {
+    grid-area: sideheader;
+    border: none;
+    border-right: 5px solid black;
+    writing-mode:sideways-lr;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    
+}
+
+
+.panel-1 h1 {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(4rem, calc(2rem + 5vw), 4.5rem);
+    width: 60%;
+    max-height: 80%;
+    text-align: center;
+    position: relative;
+}
+#about .panel-1 {
+    background:#810a0a;
+}
+#about .panel-7 img {
+    filter: brightness(90%);
+}
+#about .panel-2 img {
+    filter: brightness(85%) contrast(1.5);
+}
+
+
+
+/* PROJECTS */
+#projects .panel-1 {
+    background:#030e28;
+}
+#projects .panel-3 img{
+    filter: sepia(1) hue-rotate(190deg) saturate(450%) brightness(90%);
+    object-position: top;
+}
+#projects .panel-4 img {
+    filter: sepia(1) hue-rotate(180deg) saturate(700%) brightness(90%);
+}
+#projects .panel-7 img{
+    filter:hue-rotate(260deg);
+    object-position: top;
+}
+#projects .panel-5 img {
+    filter:brightness(120%);
+}
+#projects .panel-8 {
+    object-position: top;
+    filter: hue-rotate(200deg) brightness(80%);
+}
+#projects .panel-10 img{
+    transform: scale(1.1);
+}
+#projects .project-tile,
+.profile-tile {
+    position: relative;
+    overflow: hidden;
+}
+
+.project-tile img,
+.profile-tile img {
+    transition: transform 0.25s ease;
+}
+.project-tile:hover img,
+.profile-tile:hover img {
+    transform: scale(1.2);
+}
+.tile-title {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0.5em;
+    opacity: 0;
+    background: linear-gradient(
+        to top,
+        rgb(13, 13, 13),
+        transparent
+    );
+    font-size: clamp(0.5rem, calc(0.1rem + 1vw), 0.8rem);
+    transition: opacity scale 0.15s ease-in-out;
+    color:rgb(220, 220, 220);
+}
+.tile-title:hover {
+    opacity: 1;
+}
+.panel,
+p {
+    font-family: 'Lora';
+}
+
+.panel img,
+.panel a img {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+
+
+
+
+
+/* CONTACT */
+#contact .panel-1 {
+    background:#03280b;
+}
+
+#contact .panel-3 {
+    filter: hue-rotate(220deg);
+}
+#contact .panel-4 img{
+    filter: sepia(1) hue-rotate(40deg) saturate(2000%) brightness(90%);
+}
+#contact .panel-5 img{
+    object-position: 0 10%;
+    filter: hue-rotate(50deg) contrast(1.5);
+}
+#contact .panel-7 img {
+    filter: hue-rotate(10deg) saturate(150%) contrast(1.5) brightness(80%);
+}
+#contact .panel-8 img{
+    filter: hue-rotate(160deg) contrast(1.5) saturate(150%);
+}
+#contact .panel-9 {
+    filter: contrast(2) saturate(1.5);
+}
+#contact .panel-10 {
+    filter: sepia(1) hue-rotate(50deg) contrast(2) saturate(2);
+}
+
+.panel-2 {
+    grid-area: panel2;
+}
+.panel-3 {
+    grid-area: panel3;
+}
+.panel-4 {
+    grid-area: panel4;
+}
+.panel-5 {
+    grid-area: panel5;
+}
+.panel-6 {
+    grid-area: panel6;
+    flex-direction: column;
+    padding: 1em;
+    gap: 0.5em;
+    border: none;
+    overflow-y: scroll;
+    scrollbar-width: none;
+}
+.panel-6 ul {
+    list-style: none;
+    padding: 0;
+}
+.panel-6 h1 {
+    font-size: clamp(1rem, calc(0.3rem + 2vw), 2rem);
+}
+.panel-6 p,
+.panel-6 li {
+    font-size: clamp(0.55rem, calc(0.05rem + 1vw), 1rem);
+    text-align: justify;
+}
+.panel-7 {
+    grid-area: panel7;
+}
+.panel-8 {
+    grid-area: panel8;
+}
+.panel-9 {
+    grid-area: panel9;
+}
+.panel-10 {
+    grid-area: panel10;
+}
+
+
+
+@keyframes panel-appear {
+    from {
+        opacity:0;
+    }
+    to {
+        opacity:1;
+    }
+}
